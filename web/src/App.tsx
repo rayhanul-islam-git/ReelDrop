@@ -204,7 +204,7 @@ export function App() {
           <div className="lg:col-span-6 text-center lg:text-left">
             <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200/80 bg-indigo-50/90 px-3.5 py-1.5 text-xs font-semibold text-indigo-700 dark:border-indigo-500/30 dark:bg-indigo-500/10 dark:text-indigo-300">
               <Sparkles className="h-3.5 w-3.5" />
-              <span>v1.0.0 Native Android • Kotlin + Jetpack Compose</span>
+              <span>v1.0.0 Native Android • Built by Rayhan</span>
             </div>
 
             <h1 className="mt-6 font-display text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-[54px] lg:leading-[1.08] dark:text-white">
@@ -395,7 +395,7 @@ export function App() {
                   <DynamicLogo size={46} active />
                   <div>
                     <span className="inline-block rounded-full bg-indigo-100 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300">
-                      Latest GitHub Release • v1.0.0
+                      Latest GitHub Release • v1.0.0 by Rayhan
                     </span>
                     <h2 className="mt-1 font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
                       Download ReelDrop for Android
@@ -462,8 +462,17 @@ export function App() {
       <footer className="border-t border-slate-200/80 bg-white py-10 dark:border-slate-800/80 dark:bg-[#070B14]">
         <div className="mx-auto flex max-w-6xl flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-6">
           <DynamicLogo size={32} showWordmark />
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            Open-source under MIT License • Powered by yt-dlp & FFmpeg
+          <p className="text-xs text-slate-500 dark:text-slate-400 text-center">
+            Crafted with precision by{' '}
+            <a
+              href={GITHUB_REPO}
+              target="_blank"
+              rel="noreferrer"
+              className="font-bold text-indigo-600 hover:underline dark:text-indigo-400"
+            >
+              Rayhan
+            </a>{' '}
+            • Open-source under MIT License • Powered by yt-dlp & FFmpeg
           </p>
           <div className="flex items-center gap-4 text-xs font-semibold text-slate-600 dark:text-slate-300">
             <a href={GITHUB_REPO} target="_blank" rel="noreferrer" className="hover:text-indigo-600 dark:hover:text-indigo-400">
