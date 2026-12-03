@@ -21,8 +21,6 @@ import com.reeldrop.app.data.DownloadItem
 import com.reeldrop.app.data.DownloadQuality
 import com.reeldrop.app.data.DownloadStatus
 import com.reeldrop.app.ui.MainActivity
-import com.yausername.youtubedl_android.YoutubeDL
-import com.yausername.youtubedl_android.YoutubeDLRequest
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -63,7 +61,7 @@ class DownloadService : Service() {
             ACTION_CANCEL -> {
                 val idToCancel = intent.getStringExtra(EXTRA_DOWNLOAD_ID) ?: activeProcessId
                 if (idToCancel != null) {
-                    runCatching { YoutubeDL.getInstance().destroyProcessById(idToCancel) }
+                    EngineBackend.cancel(idToCancel)
                     ReelDropApp.instance.historyStore.update(idToCancel) {
                         it.copy(status = DownloadStatus.CANCELLED, errorMessage = "Cancelled by user")
                     }
@@ -176,53 +174,37 @@ class DownloadService : Service() {
                 indeterminate = true
             )
 
-            // Fetch metadata title best-effort
-            val resolvedTitle = runCatching {
-                YoutubeDL.getInstance().getInfo(task.url).title
-            }.getOrNull()?.takeIf { it.isNotBlank() } ?: "${task.platform} Video"
-
-            app.historyStore.update(task.id) {
-                it.copy(title = resolvedTitle)
-            }
-
-            val request = YoutubeDLRequest(task.url).apply {
-                addOption("-o", "${tempDir.absolutePath}/%(title).60s.%(ext)s")
-                addOption("--no-playlist")
-                addOption("--no-mtime")
-                addOption("-f", quality.formatSelector)
-                if (quality.isAudioOnly) {
-                    addOption("-x")
-                    addOption("--audio-format", "mp3")
-                    addOption("--audio-quality", "0")
-                } else {
-                    addOption("--merge-output-format", "mp4")
-                }
-            }
-
+            var resolvedTitle = "${task.platform} Video"
             var lastNotifiedProgress = -1
-            YoutubeDL.getInstance().execute(request, task.id) { progress, etaInSeconds, _ ->
-                val pct = progress.toInt().coerceIn(0, 100)
-                if (pct != lastNotifiedProgress && (pct % 4 == 0 || pct == 100)) {
-                    lastNotifiedProgress = pct
-                    app.historyStore.update(task.id) {
-                        it.copy(status = DownloadStatus.DOWNLOADING, progress = pct)
-                    }
-                    val etaText = if (etaInSeconds > 0) " • ${etaInSeconds}s left" else ""
-                    updateProgressNotification(
-                        taskId = task.id,
-                        title = resolvedTitle,
-                        subText = "$pct% (${quality.shortLabel})$etaText",
-                        progress = pct,
-                        indeterminate = false
-                    )
-                }
-            }
 
-            // Locate downloaded file
-            val outputFile = tempDir.listFiles()
-                ?.filter { it.isFile && !it.name.endsWith(".part") && !it.name.endsWith(".ytdl") }
-                ?.maxByOrNull { it.length() }
-                ?: throw IllegalStateException("No downloadable media file was produced")
+            val outputFile = EngineBackend.download(
+                context = this,
+                taskId = task.id,
+                url = task.url,
+                platform = task.platform,
+                quality = quality,
+                tempDir = tempDir,
+                onTitle = { title ->
+                    resolvedTitle = title
+                    app.historyStore.update(task.id) { it.copy(title = title) }
+                },
+                onProgress = { pct, etaInSeconds ->
+                    if (pct != lastNotifiedProgress && (pct % 4 == 0 || pct == 100)) {
+                        lastNotifiedProgress = pct
+                        app.historyStore.update(task.id) {
+                            it.copy(status = DownloadStatus.DOWNLOADING, progress = pct)
+                        }
+                        val etaText = if (etaInSeconds > 0) " • ${etaInSeconds}s left" else ""
+                        updateProgressNotification(
+                            taskId = task.id,
+                            title = resolvedTitle,
+                            subText = "$pct% (${quality.shortLabel})$etaText",
+                            progress = pct,
+                            indeterminate = false
+                        )
+                    }
+                }
+            )
 
             app.historyStore.update(task.id) {
                 it.copy(status = DownloadStatus.SAVING, progress = 100)

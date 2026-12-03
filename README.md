@@ -58,10 +58,16 @@ ReelDrop/
 
 ## Install on Android
 
-1. Download **`ReelDrop-v1.0.0.apk`** from [GitHub Releases](https://github.com/rayhanul-islam-git/ReelDrop/releases/latest).
-2. Install the APK on your Android device (Android 7.0 – 15).
-3. Open **ReelDrop** once to allow Notification permission and choose your default download quality.
-4. Go to Facebook, Instagram, TikTok, or YouTube and tap **Share → ReelDrop**!
+Choose your preferred edition from [GitHub Releases](https://github.com/rayhanul-islam-git/ReelDrop/releases/latest):
+
+| Edition | APK File | Size | Highlights |
+| :--- | :--- | :---: | :--- |
+| **Lite (On-Demand Setup)** | [`ReelDrop-Lite-v1.0.0.apk`](https://github.com/rayhanul-islam-git/ReelDrop/releases/latest/download/ReelDrop-Lite-v1.0.0.apk) | **1.14 MB** | Ultra-small APK; sets up extractor rules automatically on first launch. |
+| **Full (Offline Engine)** | [`ReelDrop-v1.0.0.apk`](https://github.com/rayhanul-islam-git/ReelDrop/releases/latest/download/ReelDrop-v1.0.0.apk) | **104.5 MB** | Full bundled `yt-dlp` + `FFmpeg` (ARM64 + ARMv7), supports 1080p+ YouTube merging & MP3 conversion. |
+
+1. Download either APK above and install it on your Android device (Android 7.0 – 15).
+2. Open **ReelDrop** once to allow Notification permission and choose your default download quality.
+3. Go to Facebook, Instagram, TikTok, or YouTube and tap **Share → ReelDrop**!
 
 ---
 

@@ -95,10 +95,10 @@ import com.reeldrop.app.data.DownloadStatus
 import com.reeldrop.app.data.ThemeMode
 import com.reeldrop.app.data.UserSettings
 import com.reeldrop.app.download.DownloadService
+import com.reeldrop.app.download.EngineBackend
 import com.reeldrop.app.download.UrlExtractor
 import com.reeldrop.app.ui.components.DynamicReelDropLogo
 import com.reeldrop.app.ui.theme.ReelDropTheme
-import com.yausername.youtubedl_android.YoutubeDL
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -802,12 +802,7 @@ private fun SettingsTab(settings: UserSettings) {
                             scope.launch {
                                 val msg = withContext(Dispatchers.IO) {
                                     runCatching {
-                                        ReelDropApp.instance.ensureEngineInitialized()
-                                        val status = YoutubeDL.getInstance().updateYoutubeDL(
-                                            context,
-                                            YoutubeDL.UpdateChannel._STABLE
-                                        )
-                                        "Engine status: ${status?.name ?: "Up to date"}"
+                                        EngineBackend.updateEngine(context)
                                     }.getOrElse { "Update failed: ${it.message}" }
                                 }
                                 isUpdatingEngine = false
@@ -820,16 +815,16 @@ private fun SettingsTab(settings: UserSettings) {
                         if (isUpdatingEngine) {
                             CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
                             Spacer(Modifier.width(10.dp))
-                            Text("Updating yt-dlp engine...")
+                            Text("Updating download engine...")
                         } else {
                             Icon(Icons.Rounded.SystemUpdate, contentDescription = null)
                             Spacer(Modifier.width(8.dp))
-                            Text("Update yt-dlp Engine")
+                            Text(if (BuildConfig.IS_LITE) "Update Lite On-Demand Engine" else "Update yt-dlp Engine")
                         }
                     }
 
                     Text(
-                        text = "ReelDrop v${BuildConfig.VERSION_NAME} • Powered by yt-dlp & FFmpeg",
+                        text = "ReelDrop v${BuildConfig.VERSION_NAME} • ${BuildConfig.EDITION_NAME}",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

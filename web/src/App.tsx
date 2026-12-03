@@ -23,7 +23,8 @@ import { Phone3DMockup } from './components/Phone3DMockup';
 
 const GITHUB_REPO = 'https://github.com/rayhanul-islam-git/ReelDrop';
 const GITHUB_RELEASES = `${GITHUB_REPO}/releases`;
-const APK_DIRECT_URL = `${GITHUB_REPO}/releases/latest/download/ReelDrop-v1.0.0.apk`;
+const APK_LITE_URL = `${GITHUB_REPO}/releases/latest/download/ReelDrop-Lite-v1.0.0.apk`;
+const APK_FULL_URL = `${GITHUB_REPO}/releases/latest/download/ReelDrop-v1.0.0.apk`;
 
 const PLATFORMS = [
   { name: 'Facebook Reels', tag: 'Reels & Watch' },
@@ -139,7 +140,7 @@ export function App() {
             </a>
 
             <a
-              href={APK_DIRECT_URL}
+              href="#download"
               className="hidden sm:inline-flex h-10 items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 via-blue-600 to-sky-500 px-4 text-sm font-semibold text-white shadow-md shadow-indigo-500/25 hover:brightness-110 transition-all"
             >
               <Download className="h-4 w-4" />
@@ -175,7 +176,8 @@ export function App() {
               </a>
               <div className="mt-2 flex gap-2">
                 <a
-                  href={APK_DIRECT_URL}
+                  href="#download"
+                  onClick={() => setMobileMenuOpen(false)}
                   className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 py-2.5 text-sm font-semibold text-white"
                 >
                   <Download className="h-4 w-4" />
@@ -226,20 +228,18 @@ export function App() {
             {/* Primary CTAs */}
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
               <a
-                href={APK_DIRECT_URL}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-indigo-600 via-blue-600 to-sky-500 px-7 py-4 text-base font-bold text-white shadow-[0_14px_30px_-8px_rgba(79,70,229,0.55)] hover:brightness-110 hover:-translate-y-0.5 transition-all"
+                href={APK_LITE_URL}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-indigo-600 via-blue-600 to-sky-500 px-6 py-4 text-base font-bold text-white shadow-[0_14px_30px_-8px_rgba(79,70,229,0.55)] hover:brightness-110 hover:-translate-y-0.5 transition-all"
               >
                 <ArrowDownToLine className="h-5 w-5" />
-                <span>Download APK (v1.0.0)</span>
+                <span>Lite APK (1.14 MB)</span>
               </a>
               <a
-                href={GITHUB_RELEASES}
-                target="_blank"
-                rel="noreferrer"
+                href={APK_FULL_URL}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-2xl border border-slate-200 bg-white px-6 py-4 text-base font-semibold text-slate-800 shadow-sm hover:border-indigo-300 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-indigo-500/40 transition-all"
               >
-                <Github className="h-5 w-5" />
-                <span>GitHub Release</span>
+                <Download className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
+                <span>Full APK (104 MB)</span>
               </a>
             </div>
 
@@ -404,26 +404,67 @@ export function App() {
                 </div>
 
                 <p className="mt-4 text-sm sm:text-base text-slate-600 dark:text-slate-300">
-                  Direct signed APK hosted on GitHub Releases. Supports ARM64 & ARMv7 Android
-                  devices (Android 7.0+).
+                  Choose the edition that fits your phone — both support instant Share-to-Gallery
+                  auto-downloads and are signed & hosted on GitHub Releases.
                 </p>
 
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <a
-                    href={APK_DIRECT_URL}
-                    className="inline-flex items-center gap-2.5 rounded-2xl bg-gradient-to-r from-indigo-600 via-blue-600 to-sky-500 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-indigo-500/30 hover:brightness-110 transition-all"
-                  >
-                    <Download className="h-4 w-4" />
-                    <span>Download ReelDrop-v1.0.0.apk</span>
-                  </a>
+                <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  {/* Lite On-Demand Edition Card */}
+                  <div className="rounded-2xl border-2 border-indigo-500/80 bg-white/95 p-4 shadow-md dark:bg-slate-950/85">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                        Lite • On-Demand
+                      </span>
+                      <span className="rounded-full bg-indigo-100 px-2 py-0.5 text-[11px] font-bold text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300">
+                        1.14 MB
+                      </span>
+                    </div>
+                    <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">
+                      Ultra-small APK. Sets up extractor rules automatically on first launch. Best
+                      for saving phone storage.
+                    </p>
+                    <a
+                      href={APK_LITE_URL}
+                      className="mt-4 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 via-blue-600 to-sky-500 px-4 py-2.5 text-xs font-bold text-white shadow-md shadow-indigo-500/25 hover:brightness-110 transition-all"
+                    >
+                      <Download className="h-3.5 w-3.5" />
+                      <span>Download Lite APK</span>
+                    </a>
+                  </div>
+
+                  {/* Full Offline Edition Card */}
+                  <div className="rounded-2xl border border-slate-200 bg-white/90 p-4 dark:border-slate-700 dark:bg-slate-950/70">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+                        Full • Offline Engine
+                      </span>
+                      <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                        104.5 MB
+                      </span>
+                    </div>
+                    <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">
+                      Full bundled yt-dlp + FFmpeg for ARM64 & ARMv7. Supports 1080p+ YouTube
+                      merging & MP3 conversion.
+                    </p>
+                    <a
+                      href={APK_FULL_URL}
+                      className="mt-4 w-full inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 transition-all"
+                    >
+                      <Download className="h-3.5 w-3.5" />
+                      <span>Download Full APK</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div className="mt-4">
                   <a
                     href={GITHUB_RELEASES}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-2xl border border-slate-300 bg-white px-5 py-3.5 text-sm font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
                   >
-                    <Github className="h-4 w-4" />
-                    <span>All Releases & Source</span>
+                    <Github className="h-3.5 w-3.5" />
+                    <span>View all releases & source code on GitHub</span>
                   </a>
                 </div>
               </div>
