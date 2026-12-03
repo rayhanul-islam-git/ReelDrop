@@ -14,23 +14,12 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "1.0.0"
-    }
 
-    flavorDimensions += "edition"
-    productFlavors {
-        create("full") {
-            dimension = "edition"
-            buildConfigField("Boolean", "IS_LITE", "false")
-            buildConfigField("String", "EDITION_NAME", "\"Full (Offline yt-dlp + FFmpeg)\"")
-            ndk {
-                abiFilters += listOf("arm64-v8a", "armeabi-v7a")
-            }
-        }
-        create("lite") {
-            dimension = "edition"
-            versionNameSuffix = "-lite"
-            buildConfigField("Boolean", "IS_LITE", "true")
-            buildConfigField("String", "EDITION_NAME", "\"Lite (On-Demand Setup)\"")
+        buildConfigField("Boolean", "IS_LITE", "false")
+        buildConfigField("String", "EDITION_NAME", "\"Powered by yt-dlp & FFmpeg\"")
+
+        ndk {
+            abiFilters += listOf("arm64-v8a", "armeabi-v7a")
         }
     }
 
@@ -48,8 +37,7 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = true
-            isShrinkResources = true
+            isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -106,10 +94,9 @@ dependencies {
     implementation("androidx.datastore:datastore-preferences:1.1.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
 
-    // Full edition only: bundled yt-dlp + FFmpeg native Android engine
     val ytdlpVersion = "0.18.1"
-    "fullImplementation"("io.github.junkfood02.youtubedl-android:library:$ytdlpVersion")
-    "fullImplementation"("io.github.junkfood02.youtubedl-android:ffmpeg:$ytdlpVersion")
+    implementation("io.github.junkfood02.youtubedl-android:library:$ytdlpVersion")
+    implementation("io.github.junkfood02.youtubedl-android:ffmpeg:$ytdlpVersion")
 
     debugImplementation("androidx.compose.ui:ui-tooling")
 }

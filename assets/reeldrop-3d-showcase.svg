@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540" fill="none">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120" />
+      <stop offset="50%" stop-color="#111C38" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <radialGradient id="glow-indigo" cx="72%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="#4F46E5" stop-opacity="0.55" />
+      <stop offset="55%" stop-color="#2563EB" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow-left" cx="18%" cy="22%" r="35%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#4F46E5" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="55%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#0EA5E9" />
+    </linearGradient>
+    <linearGradient id="phone-bezel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155" />
+      <stop offset="50%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#1E293B" />
+    </linearGradient>
+    <linearGradient id="screen-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E1B4B" />
+      <stop offset="55%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#0C4A6E" />
+    </linearGradient>
+    <linearGradient id="glass-card" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06" />
+    </linearGradient>
+    <filter id="shadow-3d" x="-20%" y="-20%" width="150%" height="150%">
+      <feDropShadow dx="-14" dy="26" stdDeviation="20" flood-color="#020617" flood-opacity="0.65" />
+    </filter>
+    <filter id="card-shadow" x="-20%" y="-20%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#020617" flood-opacity="0.5" />
+    </filter>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94A3B8" stroke-opacity="0.08" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <!-- Rounded Canvas -->
+  <rect width="1200" height="540" rx="28" fill="url(#bg-grad)" />
+  <rect width="1200" height="540" rx="28" fill="url(#grid)" />
+  <rect width="1200" height="540" rx="28" fill="url(#glow-indigo)" />
+  <rect width="1200" height="540" rx="28" fill="url(#glow-left)" />
+  <rect x="1" y="1" width="1198" height="538" rx="27" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1.5" />
+
+  <!-- Left Content Column -->
+  <g transform="translate(72, 82)">
+    <!-- Dynamic Logo Badge -->
+    <circle cx="30" cy="30" r="30" stroke="#818CF8" stroke-opacity="0.45" stroke-width="2.5" />
+    <circle cx="30" cy="30" r="24" fill="url(#brand-grad)" />
+    <path d="M30 13 C30 13 18.5 25.5 18.5 33 C18.5 39.4 23.6 44.5 30 44.5 C36.4 44.5 41.5 39.4 41.5 33 C41.5 25.5 30 13 30 13 Z" fill="#FFFFFF" />
+    <path d="M26.5 27.5 L35.8 33 L26.5 38.5 Z" fill="#4F46E5" />
+
+    <!-- Pill Tag -->
+    <rect x="74" y="14" width="248" height="32" rx="16" fill="#4F46E5" fill-opacity="0.22" stroke="#818CF8" stroke-opacity="0.4" />
+    <text x="92" y="35" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#C7D2FE">v1.0.0 Native Android • By Rayhan</text>
+
+    <!-- Headline -->
+    <text x="0" y="128" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="52" font-weight="800" fill="#FFFFFF" letter-spacing="-1">Just Share a Reel.</text>
+    <text x="0" y="186" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="44" font-weight="800" fill="url(#brand-grad)" letter-spacing="-0.8">Straight to Gallery.</text>
+
+    <!-- Subtitle -->
+    <text x="0" y="232" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="17" fill="#CBD5E1">Tap Share → ReelDrop from Facebook, Instagram, TikTok, or YouTube.</text>
+    <text x="0" y="258" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="17" fill="#94A3B8">Auto-downloads in your chosen quality via yt-dlp + FFmpeg.</text>
+
+    <!-- Feature Pills -->
+    <g transform="translate(0, 294)">
+      <rect x="0" y="0" width="156" height="40" rx="12" fill="url(#glass-card)" stroke="#FFFFFF" stroke-opacity="0.16" />
+      <text x="18" y="25" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#E0E7FF">⚡ Zero-Touch Share</text>
+
+      <rect x="170" y="0" width="166" height="40" rx="12" fill="url(#glass-card)" stroke="#FFFFFF" stroke-opacity="0.16" />
+      <text x="188" y="25" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#BAE6FD">🎬 Best MP4 / MP3</text>
+
+      <rect x="350" y="0" width="160" height="40" rx="12" fill="url(#glass-card)" stroke="#FFFFFF" stroke-opacity="0.16" />
+      <text x="368" y="25" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#A7F3D0">📁 Auto Gallery</text>
+    </g>
+
+    <!-- Footer URL Tag -->
+    <text x="0" y="378" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#64748B">reeldrop-app-one.vercel.app  •  github.com/rayhanul-islam-git/ReelDrop</text>
+  </g>
+
+  <!-- Right 3D Tilted Phone Mockup Stage -->
+  <g transform="translate(760, 44)">
+    <!-- 3D Phone Shadow & Extruded Side Edge -->
+    <g transform="rotate(-7, 130, 225) skewY(4)" filter="url(#shadow-3d)">
+      <!-- Metallic 3D Depth Edge -->
+      <rect x="-10" y="8" width="248" height="444" rx="40" fill="#1E293B" stroke="#475569" stroke-width="1.5" />
+      <!-- Front Chassis -->
+      <rect x="0" y="0" width="248" height="444" rx="38" fill="url(#phone-bezel)" stroke="#64748B" stroke-opacity="0.5" stroke-width="2" />
+      <!-- Inner Screen -->
+      <rect x="10" y="10" width="228" height="424" rx="30" fill="url(#screen-grad)" />
+
+      <!-- Notch / Status Bar -->
+      <rect x="86" y="20" width="76" height="14" rx="7" fill="#020617" />
+      <text x="26" y="31" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#E2E8F0">10:24</text>
+      <text x="196" y="31" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#E2E8F0">5G</text>
+
+      <!-- Live Notification Card inside Phone -->
+      <rect x="20" y="48" width="208" height="62" rx="16" fill="#FFFFFF" fill-opacity="0.96" />
+      <circle cx="42" cy="79" r="14" fill="url(#brand-grad)" />
+      <path d="M42 70 C42 70 36 77 36 81 C36 84.3 38.7 87 42 87 C45.3 87 48 84.3 48 81 C48 77 42 70 42 70 Z" fill="#FFFFFF" />
+      <text x="64" y="72" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="800" fill="#0F172A">Saved to Gallery!</text>
+      <text x="64" y="87" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" fill="#475569">Movies/ReelDrop • 1080p MP4</text>
+      <rect x="64" y="95" width="150" height="5" rx="2.5" fill="#E2E8F0" />
+      <rect x="64" y="95" width="150" height="5" rx="2.5" fill="url(#brand-grad)" />
+
+      <!-- Center Reel Play Icon -->
+      <circle cx="124" cy="212" r="34" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1.5" />
+      <path d="M116 198 L140 212 L116 226 Z" fill="#FFFFFF" />
+      <rect x="68" y="258" width="112" height="22" rx="11" fill="#020617" fill-opacity="0.45" />
+      <text x="81" y="273" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#E0E7FF">Facebook Reels HD</text>
+
+      <!-- Bottom Share Sheet Drawer -->
+      <rect x="10" y="318" width="228" height="116" rx="26" fill="#FFFFFF" />
+      <rect x="104" y="328" width="40" height="4" rx="2" fill="#CBD5E1" />
+      <text x="26" y="348" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#64748B">Share Reel to...</text>
+
+      <!-- Highlighted ReelDrop Target -->
+      <rect x="24" y="358" width="52" height="62" rx="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" />
+      <circle cx="50" cy="381" r="14" fill="url(#brand-grad)" />
+      <path d="M50 372 C50 372 44 379 44 383 C44 386.3 46.7 389 50 389 C53.3 389 56 386.3 56 383 C56 379 50 372 50 372 Z" fill="#FFFFFF" />
+      <text x="31" y="411" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9" font-weight="800" fill="#4338CA">ReelDrop</text>
+
+      <!-- Other Share Targets -->
+      <circle cx="106" cy="381" r="14" fill="#E2E8F0" />
+      <text x="90" y="411" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="8.5" fill="#94A3B8">Messages</text>
+      <circle cx="156" cy="381" r="14" fill="#E2E8F0" />
+      <text x="145" y="411" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="8.5" fill="#94A3B8">More</text>
+      <circle cx="204" cy="381" r="14" fill="#E2E8F0" />
+      <text x="193" y="411" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="8.5" fill="#94A3B8">Copy</text>
+    </g>
+
+    <!-- Floating 3D Card 1 (Top Left of Phone) -->
+    <g transform="translate(-88, 92)" filter="url(#card-shadow)">
+      <rect width="156" height="58" rx="16" fill="#0F172A" fill-opacity="0.92" stroke="#818CF8" stroke-opacity="0.55" stroke-width="1.5" />
+      <circle cx="28" cy="29" r="14" fill="#4F46E5" fill-opacity="0.25" />
+      <text x="22" y="34" font-family="Segoe UI, Arial, sans-serif" font-size="14">⚡</text>
+      <text x="50" y="25" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">Zero-Touch</text>
+      <text x="50" y="42" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#94A3B8">Never leave FB/IG</text>
+    </g>
+
+    <!-- Floating 3D Card 2 (Bottom Right of Phone) -->
+    <g transform="translate(178, 336)" filter="url(#card-shadow)">
+      <rect width="178" height="62" rx="16" fill="#0F172A" fill-opacity="0.94" stroke="#34D399" stroke-opacity="0.6" stroke-width="1.5" />
+      <circle cx="28" cy="31" r="14" fill="#10B981" fill-opacity="0.22" />
+      <text x="21" y="36" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#34D399">✓</text>
+      <text x="50" y="27" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">Saved to Gallery!</text>
+      <text x="50" y="44" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#6EE7B7">Best MP4 • Auto-Indexed</text>
+    </g>
+  </g>
+</svg>
