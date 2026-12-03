@@ -1,0 +1,20 @@
+# Android / Gradle
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.iml
+.idea/
+*.jks
+*.keystore
+
+# Web / Node
+web/node_modules/
+web/dist/
+web/.vercel/
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,86 @@
+name: Build & Release Android APK
+
+on:
+  push:
+    branches: [ main ]
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+
+      - name: Generate Release Keystore
+        run: |
+          keytool -genkeypair -v \
+            -keystore ${{ runner.temp }}/reeldrop-release.jks \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -alias reeldrop \
+            -storepass reeldrop123 \
+            -keypass reeldrop123 \
+            -dname "CN=ReelDrop, OU=Mobile, O=ReelDrop, L=Dhaka, S=Dhaka, C=BD"
+
+      - name: Build Release APK
+        working-directory: android
+        env:
+          KEYSTORE_PATH: ${{ runner.temp }}/reeldrop-release.jks
+          KEYSTORE_PASSWORD: reeldrop123
+          KEY_ALIAS: reeldrop
+          KEY_PASSWORD: reeldrop123
+        run: gradle assembleRelease --no-daemon --stacktrace
+
+      - name: Prepare Release APK
+        run: |
+          mkdir -p release-output
+          cp android/app/build/outputs/apk/release/app-release.apk release-output/ReelDrop-v1.0.0.apk
+          ls -lh release-output/ReelDrop-v1.0.0.apk
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ReelDrop-APK
+          path: release-output/ReelDrop-v1.0.0.apk
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'v1.0.0' }}
+          name: ReelDrop ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'v1.0.0' }}
+          body: |
+            ## ReelDrop — Zero-Touch Reels & Video Auto-Downloader
+
+            Just tap **Share → ReelDrop** from Facebook, Instagram, TikTok, YouTube, or X — your video downloads automatically in the background and appears straight in your **Gallery (`Movies/ReelDrop`)**.
+
+            ### Highlights
+            - **Zero-Touch Background Share**: Never leave Facebook or Instagram — share once and keep scrolling.
+            - **Auto Quality Selection**: Downloads in Best Quality (MP4), 1080p, 720p, 480p, or Audio Only (MP3) based on your saved setting.
+            - **Direct to Gallery**: Uses Android `MediaStore` so videos show up immediately in your Gallery app.
+            - **yt-dlp + FFmpeg Engine**: Built-in one-tap yt-dlp updater inside Settings.
+            - **Light & Night Mode**: Clean white interface with full Night Mode and dynamic logo.
+
+            ### Installation
+            1. Download **`ReelDrop-v1.0.0.apk`** below.
+            2. Open the APK on your Android phone (allow *Install from unknown sources* if prompted).
+            3. Open ReelDrop once to grant Notification permission and pick your preferred default quality.
+            4. Share any Reel to **ReelDrop**!
+          files: release-output/ReelDrop-v1.0.0.apk
